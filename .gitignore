@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------
+# YOUR OWN DATA. Never commit it, never attach it to an issue.
+# Google Takeout exports contain your whole viewing history.
+# ---------------------------------------------------------------
+watch-history*.json
+*watch-history*.json
+*history*.json
+takeout-*
+Takeout/
+*.zip
+# the tool has no JSON files of its own, so any JSON in the repo root is most
+# likely a Takeout file with a translated name
+/*.json
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+node_modules/
