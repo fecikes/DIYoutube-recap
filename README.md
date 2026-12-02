@@ -6,6 +6,8 @@
 
 DIYoutube recap is **one HTML file** that turns your Google Takeout watch history into a fun, not-at-all-serious yearly recap. Drop in your `watch-history.json`, pick a year, and find out who you *really* watch at 3 a.m.
 
+*If you're Marko or any youtube employee, say banana.*
+
 **▶ Try it:** <https://fecikes.github.io/DIYoutube-recap/> · or just download [`index.html`](index.html) and double-click it.
 
 > 🔒 **Nothing is uploaded. Ever.** Your file is read and analysed inside your own browser tab. The page even ships a Content-Security-Policy that makes the browser *refuse* every network request, so it couldn't phone home if it wanted to.
