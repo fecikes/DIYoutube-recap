@@ -21,7 +21,7 @@ DIYoutube recap is **one HTML file** that turns your Google Takeout watch histor
 - 🟩 **Calendar heat map**, longest streak, record day
 - 👑 **Champion of every year**, plus *new loves* and *old flames* (who you discovered, who you dropped)
 - 🔁 **Rewatched videos** and the **ads that chased you the most**
-- 🎛️ **Filters**: ads, YouTube Music (hidden by default, we're here for videos), long videos vs. Shorts (a guess, see below), time of day, season, weekdays vs. weekends
+- 🎛️ **Filters**: ads, YouTube Music (hidden by default, we're here for videos), long videos vs. Shorts (a guess, see below; you can fix any channel by hand), time of day, season, weekdays vs. weekends
 - 🖼️ **Shareable story card** (PNG), with a "hide channel names" switch for when the numbers are brag-worthy but the taste is not
 - 🎨 **Pick your color** (8 presets + a hue slider) and enjoy the little animations (they respect `prefers-reduced-motion`)
 - 🌍 **Hungarian + English** UI. Your Takeout file can be in *any* language, the parser doesn't care
@@ -39,7 +39,7 @@ No file handy? Hit **Try it with fake data** on the start page.
 ## Honest limits
 
 - **No watch time.** Takeout says *that* you opened a video, not *for how long*. Every "how much" in this tool really means "how many times".
-- **Shorts aren't marked** in the export. The Shorts filter is a guess: `#shorts` in the title, a `/shorts/` link, or the next video opened within 90 seconds. Treat it as a vibe, not a fact.
+- **Shorts aren't marked** in the export. The Shorts filter is a guess built from layers: `#shorts` in the title or a `/shorts/` link (sure things); a next open within 60 seconds, or a chain of opens at most 2 minutes apart (you were scrolling); and finally the channel as a whole (a channel with ≥ 12 opens where at least half look like Shorts counts as a Shorts channel, one with ≤ 15 % as long-form, anything in between is judged video by video). Treat it as a vibe, not a fact. In a channel's info window you can set *Auto / Shorts / Long videos* by hand.
 - **History only goes back as far as your Google account kept it.** Paused or deleted history is simply gone.
 - Removed videos and community posts are ignored; YouTube Music and ads are hidden unless you switch them on.
 - **Lightly field-tested.** The parser was built around one small real Hungarian export plus generated Hungarian and English data. It detects the `Watched …` wrapper text statistically instead of using word lists, so other languages *should* work, but a big real-world file may still hold surprises. If something looks off, open an issue (and **don't** attach your history).
@@ -50,7 +50,7 @@ No file handy? Hit **Try it with fake data** on the start page.
 - The `Content-Security-Policy` at the top of `index.html` sets `connect-src 'none'`, so the browser itself blocks `fetch`, XHR, WebSockets and friends.
 - Your file is read with the browser's File API and parsed in a Web Worker created from an in-memory blob (it falls back to the main thread when workers aren't available).
 - Everything drawn on the page is built with `textContent`, never `innerHTML`, so a weird video title can't inject anything.
-- Only your language and color choice are remembered, in `localStorage`. Never your data.
+- Only your language, your color, and any Shorts/long override you set on a channel (just the channel's ID) are remembered, in `localStorage`. Never your history.
 - Don't believe us? Open DevTools → Network, drop a file, and watch nothing happen. Or read the file: it's one page of plain JavaScript.
 
 The included `.gitignore` keeps your own `watch-history*.json` out of git if you fork the repo and play with it. Please keep it that way.

@@ -338,6 +338,8 @@ dialog.chd::backdrop { background: rgba(12, 12, 14, .68); }
 .cstat b { display: block; font: 900 clamp(22px, 4vw, 30px)/1.1 var(--fd); color: var(--acc); letter-spacing: -.02em; }
 .cstat span { font-size: 12.5px; color: var(--mut); }
 .cline { color: var(--mut); font-size: 14px; }
+.ckind { margin: 6px 0 10px; display: grid; gap: 6px; justify-items: start; }
+.ckind .cline { margin: 0; }
 #dlg-body h3 { margin-top: 10px; font: 800 16px var(--fb); }
 .pbar4 { display: flex; gap: 2px; height: 20px; }
 .pbar4 i { display: block; background: var(--c); border-radius: 4px; min-width: 3px; }
@@ -672,7 +674,7 @@ const I18N = {
     'how.5': 'Export, download the .zip, unzip it and find the watch history file (watch-history.json — the name may be translated into your language). Drop that file here.',
     'lim.h': 'What this can’t know (honest limits)',
     'lim.1': 'No watch time. Takeout says that you opened a video, not for how long. So every “how much” here really means “how many times”.',
-    'lim.2': 'Shorts aren’t marked. The Shorts filter is a guess: #shorts in the title, a /shorts/ link, or the next video opened within 90 seconds. Treat it as a vibe, not a fact.',
+    'lim.2': 'Shorts aren’t marked. The Shorts filter is a guess: #shorts in the title, a /shorts/ link, quick-fire streaks of opens (you were scrolling), and what the rest of the channel looks like. Treat it as a vibe, not a fact. You can fix any channel by hand.',
     'lim.3': 'The history only goes back as far as your Google account kept it. Paused or deleted history is simply gone.',
     'lim.4': 'YouTube Music and ads are hidden by default (switch them on under Filters). Removed videos and community posts are ignored.',
 
@@ -698,7 +700,7 @@ const I18N = {
     'f.h': 'Filters', 'f.btn': 'Filters', 'f.reset': 'Reset filters',
     'f.tz': 'Time zone', 'f.tzNote': 'Hours, days and seasons follow this time zone. It’s picked from your browser — change it if you watched from somewhere else.',
     'f.ads': 'Ads', 'f.music': 'YouTube Music', 'f.len': 'Length', 'f.parts': 'Time of day', 'f.seasons': 'Season', 'f.week': 'Days',
-    'f.lenNote': 'Takeout doesn’t mark Shorts, so this is a guess: #shorts in the title, a /shorts/ link, or the next video opened within 90 seconds.',
+    'f.lenNote': 'Takeout doesn’t mark Shorts, so this is a guess: #shorts in the title, a /shorts/ link, quick-fire streaks of opens (you were scrolling), and what the rest of the channel looks like. You can fix a channel by hand in its info window.',
     'opt.exclude': 'Hide', 'opt.include': 'Include', 'opt.onlyAds': 'Only ads', 'opt.onlyMusic': 'Only music',
     'len.all': 'All', 'len.long': 'Long videos', 'len.short': 'Shorts (guess)',
     'week.all': 'Every day', 'week.weekday': 'Weekdays', 'week.weekend': 'Weekends',
@@ -766,6 +768,12 @@ const I18N = {
     'ch.firstlast': 'First seen {a} · last seen {b}', 'ch.record': 'Record day: {n} videos on {d}',
     'ch.when': 'When you watch them',
     'ch.vibe.0': 'Mostly a night-time habit. 🦉', 'ch.vibe.1': 'A morning thing. 🌅', 'ch.vibe.2': 'Afternoon material. 🌤️', 'ch.vibe.3': 'Strictly evening entertainment. 🌙',
+    'ch.kind.h': 'Shorts or long videos?', 'ch.kind.auto': 'Auto', 'ch.kind.short': 'Shorts', 'ch.kind.long': 'Long videos',
+    'ch.kind.k0': 'Too few opens to tell, so each video is judged on its own.',
+    'ch.kind.k1': 'Looks like a long-form channel: only {p} of its opens look like Shorts.',
+    'ch.kind.k2': 'Looks like a mix: {p} of its opens look like Shorts, so each video is judged on its own.',
+    'ch.kind.k3': 'Looks like a Shorts channel: {p} of its opens look like Shorts, so all of them count as Shorts.',
+    'ch.kind.manual': 'Set by you. This browser remembers the channel (never your history).',
     'ch.weekdays': 'Which days', 'ch.years': 'Year by year', 'ch.videos': 'Most opened videos', 'ch.rewatch': 'opened {n}×',
 
     'foot.1': 'DIYoutube recap — MIT licensed, made for fun.', 'foot.2': 'Not affiliated with YouTube or Google. Your file never leaves your device.'
@@ -792,7 +800,7 @@ const I18N = {
     'how.5': 'Exportáld, töltsd le a .zip-et, csomagold ki, és keresd meg a megtekintési előzmények fájlt (watch-history.json — a neve le lehet fordítva a te nyelvedre). Azt dobd ide.',
     'lim.h': 'Amit nem tudhat (őszinte korlátok)',
     'lim.1': 'Nincs nézési idő. A Takeout azt írja, hogy megnyitottál egy videót, azt nem, hogy mennyi ideig néztél. Szóval minden „mennyit” itt valójában „hányszor”-t jelent.',
-    'lim.2': 'A Shortsokat nem jelöli semmi. A Shorts-szűrő csak tipp: #shorts a címben, /shorts/ link, vagy a következő videó 90 másodpercen belül jön. Vedd hangulatnak, ne ténynek.',
+    'lim.2': 'A Shortsokat nem jelöli semmi. A Shorts-szűrő csak tipp: #shorts a címben, /shorts/ link, gyors egymás utáni megnyitások sorozata (görgettél), és hogy a csatorna többi videója milyen. Vedd hangulatnak, ne ténynek. Bármelyik csatornát kézzel is átállíthatod.',
     'lim.3': 'Az előzmények csak addig nyúlnak vissza, amíg a Google-fiókod megőrizte őket. A szüneteltetett vagy törölt rész egyszerűen hiányzik.',
     'lim.4': 'A YouTube Music és a reklámok alapból el vannak rejtve (a Szűrők alatt bekapcsolhatók). Az eltávolított videókat és a közösségi posztokat figyelmen kívül hagyjuk.',
 
@@ -818,7 +826,7 @@ const I18N = {
     'f.h': 'Szűrők', 'f.btn': 'Szűrők', 'f.reset': 'Szűrők törlése',
     'f.tz': 'Időzóna', 'f.tzNote': 'Az órák, napok és évszakok ezt az időzónát követik. A böngésződből vettük — ha máshol nézted, állítsd át.',
     'f.ads': 'Reklámok', 'f.music': 'YouTube Music', 'f.len': 'Hossz', 'f.parts': 'Napszak', 'f.seasons': 'Évszak', 'f.week': 'Napok',
-    'f.lenNote': 'A Takeout nem jelöli a Shortsokat, ezért ez csak tipp: #shorts a címben, /shorts/ link, vagy a következő videó 90 másodpercen belül jön.',
+    'f.lenNote': 'A Takeout nem jelöli a Shortsokat, ezért ez csak tipp: #shorts a címben, /shorts/ link, gyors egymás utáni megnyitások sorozata (görgettél), és hogy a csatorna többi videója milyen. Egy csatornát kézzel is átállíthatsz az infóablakában.',
     'opt.exclude': 'Elrejt', 'opt.include': 'Benne van', 'opt.onlyAds': 'Csak reklám', 'opt.onlyMusic': 'Csak zene',
     'len.all': 'Mind', 'len.long': 'Hosszú videók', 'len.short': 'Shorts (tipp)',
     'week.all': 'Minden nap', 'week.weekday': 'Hétköznap', 'week.weekend': 'Hétvége',
@@ -886,6 +894,12 @@ const I18N = {
     'ch.firstlast': 'Először: {a} · utoljára: {b}', 'ch.record': 'Rekordnap: {n} videó, {d}',
     'ch.when': 'Mikor nézed',
     'ch.vibe.0': 'Főleg éjszakai szokás. 🦉', 'ch.vibe.1': 'Reggeli program. 🌅', 'ch.vibe.2': 'Délutáni kikapcsolódás. 🌤️', 'ch.vibe.3': 'Szigorúan esti szórakozás. 🌙',
+    'ch.kind.h': 'Shorts vagy hosszú videók?', 'ch.kind.auto': 'Auto', 'ch.kind.short': 'Shorts', 'ch.kind.long': 'Hosszú videók',
+    'ch.kind.k0': 'Túl kevés megnyitás a döntéshez, ezért minden videót külön ítélünk meg.',
+    'ch.kind.k1': 'Hosszú videós csatornának tűnik: a megnyitásainak csak {p}-a tűnik Shortsnak.',
+    'ch.kind.k2': 'Vegyes csatornának tűnik: a megnyitásainak {p}-a tűnik Shortsnak, ezért minden videót külön ítélünk meg.',
+    'ch.kind.k3': 'Shorts-csatornának tűnik: a megnyitásainak {p}-a tűnik Shortsnak, ezért mind Shortsnak számít.',
+    'ch.kind.manual': 'Te állítottad be. A böngésződ megjegyzi a csatornát (az előzményeidet soha).',
     'ch.weekdays': 'Melyik napokon', 'ch.years': 'Évről évre', 'ch.videos': 'Legtöbbször megnyitott videók', 'ch.rewatch': '{n}× megnyitva',
 
     'foot.1': 'DIYoutube recap — MIT licenc, szórakozásból készült.', 'foot.2': 'Nincs köze a YouTube-hoz vagy a Google-höz. A fájlod soha nem hagyja el az eszközödet.'
@@ -902,8 +916,14 @@ const I18N = {
    ===================================================================== */
 function takeoutParserFactory() {
   'use strict';
-  var FL = { AD: 1, MUSIC: 2, SHORT: 4, NOVID: 8, POST: 16 };
-  var SHORT_GAP = 90000; // ms between two opens that still smells like a Short
+  var FL = { AD: 1, MUSIC: 2, SHORT: 4, NOVID: 8, POST: 16, HARD: 32 };
+  // Shorts guess (Takeout has no durations, so every number here is a heuristic):
+  var QUICK_GAP = 60000;  // next open within 60 s: you were scrolling, so this was a Short
+  var RUN_GAP = 120000;   // opens at most 2 min apart chain into one scrolling session...
+  var RUN_LINKS = 2;      // ...once that chain has at least this many links (3 opens)
+  var MIN_CH = 12;        // a channel needs this many opens before we classify it as a whole
+  var CH_SHORT = 0.5;     // >= this share of Short-looking opens: a Shorts channel
+  var CH_LONG = 0.15;     // <= this share: a long-form channel
   var KNOWN = ['Watched ', 'Megtekintette a következőt: ', 'Megtekintette: '];
   var HASHTAG = /#(?:shorts?|ytshorts|youtubeshorts)(?![\p{L}\p{N}_])/iu;
   var VID_Q = /[?&]v=([\w-]{11})/;
@@ -983,9 +1003,9 @@ function takeoutParserFactory() {
         if (url) { other++; continue; } // a link that is not a video (e.g. a search): not ours
         f |= FL.NOVID;                  // no link at all: "Watched a video that has been removed"
       }
-      if (url.indexOf('/shorts/') >= 0) f |= FL.SHORT;
+      if (url.indexOf('/shorts/') >= 0) f |= FL.SHORT | FL.HARD;
       var raw = typeof e.title === 'string' ? e.title : '';
-      if (!(f & (FL.AD | FL.MUSIC | FL.POST)) && raw && HASHTAG.test(raw)) f |= FL.SHORT;
+      if (!(f & (FL.AD | FL.MUSIC | FL.POST)) && raw && HASHTAG.test(raw)) f |= FL.SHORT | FL.HARD;
 
       var vi = -1;
       if (vid) {
@@ -1031,17 +1051,39 @@ function takeoutParserFactory() {
     var T2 = new Float64Array(m), CH2 = new Int32Array(m), V2 = new Int32Array(m), F2 = new Uint8Array(m);
     for (k = 0; k < m; k++) { var j = order[k]; T2[k] = T[j]; CH2[k] = CH[j]; V2[k] = V[j]; F2[k] = F[j]; }
 
-    // 4) Shorts guess: a quick next open (<90s) means you were scrolling, not watching
-    var prev = -1;
-    for (k = 0; k < m; k++) {
-      var fl = F2[k];
-      if (fl & (FL.AD | FL.MUSIC | FL.POST)) continue;
-      if (prev >= 0 && T2[k] - T2[prev] <= SHORT_GAP) F2[prev] |= FL.SHORT;
-      prev = k;
+    // 4) Shorts guess, in three layers:
+    //    a) hard clues (#shorts in the title, a /shorts/ link) were flagged while reading;
+    //    b) the gap to the next open is an upper bound on how long you watched: <= 60 s is a
+    //       Short, and a chain of opens <= 2 min apart is a scrolling session (all but its last);
+    //    c) per channel: mostly Short-looking channels are Shorts channels (every open counts),
+    //       rarely Short-looking ones are long-form (soft guesses are dropped, hard clues stay).
+    var pos = new Int32Array(m), cnt = 0, q;
+    for (k = 0; k < m; k++) if (!(F2[k] & (FL.AD | FL.MUSIC | FL.POST))) pos[cnt++] = k;
+    var runFrom = 0;
+    for (q = 0; q < cnt; q++) {
+      var gap = q + 1 < cnt ? T2[pos[q + 1]] - T2[pos[q]] : Infinity;
+      if (gap <= QUICK_GAP) F2[pos[q]] |= FL.SHORT;
+      if (gap > RUN_GAP) {
+        if (q - runFrom >= RUN_LINKS) for (var r = runFrom; r < q; r++) F2[pos[r]] |= FL.SHORT;
+        runFrom = q + 1;
+      }
+    }
+    var nChn = chName.length, chN = new Int32Array(nChn), chS = new Int32Array(nChn);
+    for (q = 0; q < cnt; q++) { var cc = CH2[pos[q]]; if (cc >= 0) { chN[cc]++; if (F2[pos[q]] & FL.SHORT) chS[cc]++; } }
+    var chKind = new Uint8Array(nChn), chFrac = new Float32Array(nChn); // kind: 0 too few opens, 1 long, 2 mix, 3 Shorts
+    for (var c2 = 0; c2 < nChn; c2++) {
+      chFrac[c2] = chN[c2] ? chS[c2] / chN[c2] : 0;
+      chKind[c2] = chN[c2] < MIN_CH ? 0 : chFrac[c2] >= CH_SHORT ? 3 : chFrac[c2] <= CH_LONG ? 1 : 2;
+    }
+    for (q = 0; q < cnt; q++) {
+      var cj = CH2[pos[q]];
+      if (cj < 0) continue;
+      if (chKind[cj] === 3) F2[pos[q]] |= FL.SHORT;
+      else if (chKind[cj] === 1 && !(F2[pos[q]] & FL.HARD)) F2[pos[q]] &= ~FL.SHORT;
     }
     return {
       n: m, T: T2, CH: CH2, V: V2, F: F2,
-      chName: chName, chUrl: chUrl, vId: vId, vTitle: vTitle, vCh: vCh,
+      chName: chName, chUrl: chUrl, chKind: chKind, chFrac: chFrac, chN: chN, vId: vId, vTitle: vTitle, vCh: vCh,
       meta: { pre: pre, suf: suf, skipped: skipped, other: other, counts: counts, total: N }
     };
   }
@@ -1112,7 +1154,7 @@ function loadInput(input, onStage) {
 /* =====================================================================
    5. TIME & ANALYSIS (pure functions, no DOM)
    ===================================================================== */
-const FLAG = { AD: 1, MUSIC: 2, SHORT: 4, NOVID: 8, POST: 16 };
+const FLAG = { AD: 1, MUSIC: 2, SHORT: 4, NOVID: 8, POST: 16, HARD: 32 };
 
 function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
 // Howard Hinnant's civil-date algorithms (days since 1970-01-01)
@@ -1210,7 +1252,7 @@ function defaultFilters() {
 /* 1 = entry passes every filter EXCEPT the year (the year is applied later,
    so one pass also yields the per-year champions). */
 function buildMask(ds, loc, f) {
-  const n = ds.n, F = ds.F, HOUR = loc.HOUR, DOW = loc.DOW, MON = loc.MON;
+  const n = ds.n, F = ds.F, HOUR = loc.HOUR, DOW = loc.DOW, MON = loc.MON, ovr = ds.ovr, CHI = ds.CH;
   const mask = new Uint8Array(n);
   let pm = 0, sm = 0;
   for (const p of f.parts) pm |= 1 << p;
@@ -1223,7 +1265,9 @@ function buildMask(ds, loc, f) {
     if (f.ads === 'exclude' ? ad : (f.ads === 'only' ? !ad : false)) continue;
     if (f.music === 'exclude' ? mu : (f.music === 'only' ? !mu : false)) continue;
     if (f.len !== 'all') {
-      const sh = (fl & FLAG.SHORT) !== 0 && !ad && !mu;
+      let sh = (fl & FLAG.SHORT) !== 0;
+      if (ovr) { const ci = CHI[i]; if (ci >= 0 && ovr[ci]) sh = ovr[ci] === 1; } // a hand-set channel wins
+      sh = sh && !ad && !mu;
       if (f.len === 'short' ? !sh : sh) continue;
     }
     if (!((pm >> ((HOUR[i] / 6) | 0)) & 1)) continue;
@@ -1748,8 +1792,28 @@ async function startLoad(input) {
   }
 }
 
+/* Hand-set Shorts/long overrides per channel: only the channel key (its URL) is kept in this browser */
+function chKey(ds, c) { return ds.chUrl[c] || 'n:' + ds.chName[c]; }
+function loadOverrides() {
+  let o = {};
+  try { const j = JSON.parse(store.get('ov') || '{}'); if (j && typeof j === 'object') for (const k of Object.keys(j)) if (j[k] === 's' || j[k] === 'l') o[k] = j[k]; } catch (e) { o = {}; }
+  S.ov = o;
+}
+function applyOverrides(ds) {
+  ds.ovr = new Uint8Array(ds.chName.length);
+  for (let c = 0; c < ds.ovr.length; c++) { const v = S.ov[chKey(ds, c)]; ds.ovr[c] = v === 's' ? 1 : v === 'l' ? 2 : 0; }
+}
+function setChannelKind(c, v) {
+  const ds = S.ds, key = chKey(ds, c);
+  if (v === 'short') S.ov[key] = 's'; else if (v === 'long') S.ov[key] = 'l'; else delete S.ov[key];
+  ds.ovr[c] = v === 'short' ? 1 : v === 'long' ? 2 : 0;
+  store.set('ov', JSON.stringify(S.ov));
+  refresh();
+}
+
 function afterLoad(ds) {
   buildIndex(ds);
+  loadOverrides(); applyOverrides(ds);
   S.ds = ds; S.tz = S.browserTz; S.loc = computeLocal(ds, S.tz);
   S.f = defaultFilters(); S.f.year = pickDefaultYear(ds, S.loc);
   S.topN = 10; S.search = ''; S.calAll = false; S.tbl = {}; S.hide = false;
@@ -2214,6 +2278,17 @@ function renderMore() {
    ===================================================================== */
 
 /* ---------- the "what did I do with this channel" window ---------- */
+/* "Shorts or long videos?" for one channel: what the guess says + a hand switch */
+function kindBlock(c, repaint) {
+  const ds = S.ds, k = ds.chKind[c], cur = ds.ovr[c] === 1 ? 'short' : ds.ovr[c] === 2 ? 'long' : 'auto';
+  return h('div', { class: 'ckind' },
+    h('p', { class: 'cline', text: t(['ch.kind.k0', 'ch.kind.k1', 'ch.kind.k2', 'ch.kind.k3'][k], { p: pct(ds.chFrac[c]) }) }),
+    h('div', { class: 'seg', role: 'group', 'aria-label': t('ch.kind.h') },
+      [['auto', 'ch.kind.auto'], ['short', 'ch.kind.short'], ['long', 'ch.kind.long']].map(([v, key]) =>
+        h('button', { type: 'button', 'aria-pressed': String(cur === v), text: t(key), onclick: () => { setChannelKind(c, v); repaint(); } }))),
+    cur !== 'auto' ? h('p', { class: 'cline', text: t('ch.kind.manual') }) : null);
+}
+
 function openChannel(c) {
   const dlg = $('#dlg');
   if (!dlg || typeof dlg.showModal !== 'function') return;
@@ -2258,6 +2333,7 @@ function openChannel(c) {
           url ? h('a', { class: 'ext', href: url, target: '_blank', rel: 'noopener noreferrer', text: t('ch.open') }) : null),
         h('button', { type: 'button', class: 'x', 'aria-label': t('ch.close'), onclick: () => dlg.close(), text: '✕' })),
       scopeSeg,
+      kindBlock(c, paint),
       h('div', { class: 'cstats' },
         stat(nf(D.range) + '×', t('ch.opens', { y: scopeTxt })),
         stat(nf(D.activeDays), t('ch.days')),

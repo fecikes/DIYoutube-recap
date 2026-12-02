@@ -85,6 +85,57 @@ const P = () => A.takeoutParserFactory();
   }
 
   // ---------------------------------------------------------------
+  // 1b. Shorts guess: scroll sessions, channel classification, hand overrides
+  // ---------------------------------------------------------------
+  {
+    const DAY = 86400000, base = Date.UTC(2026, 5, 1, 10, 0, 0);
+    let id = 0;
+    const mk = (t, channel, title) => ({
+      header: 'YouTube', title: 'Watched ' + (title || 'clip ' + id), titleUrl: 'https://www.youtube.com/watch?v=s' + String(++id).padStart(10, '0'),
+      subtitles: [{ name: channel, url: 'https://www.youtube.com/channel/UC' + channel.replace(/\W/g, '').padEnd(22, '0') }],
+      time: new Date(t).toISOString(), products: ['YouTube']
+    });
+    const E = [];
+    // "Shorts Central": 5 scroll sessions x 4 opens, 45 s apart; 3 of 4 look like Shorts -> 75% -> a Shorts channel
+    for (let s = 0; s < 5; s++) for (let k = 0; k < 4; k++) E.push(mk(base + s * 3600000 + k * 45000, 'Shorts Central'));
+    // "Slow Talks": 16 lone opens a day apart-ish, one quick pair, one #shorts title -> a long-form channel
+    for (let k = 0; k < 16; k++) E.push(mk(base + 2 * DAY + k * 1500000, 'Slow Talks'));
+    E.push(mk(base + 2 * DAY + 16 * 1500000 + 30000, 'Slow Talks'));            // the pair partner (gap 30 s before it)
+    E.push(mk(base + 3 * DAY, 'Slow Talks', 'Quick tip #shorts'));
+    // "Half n Half": 20 opens, a 5-open scroll session (4 flagged) and 15 lone opens -> a mix
+    for (let k = 0; k < 5; k++) E.push(mk(base + 4 * DAY + k * 50000, 'Half n Half'));
+    for (let k = 0; k < 15; k++) E.push(mk(base + 5 * DAY + k * 1500000, 'Half n Half'));
+    // "Tiny": too few opens to classify; one 30 s pair
+    E.push(mk(base + 6 * DAY, 'Tiny')); E.push(mk(base + 6 * DAY + 30000, 'Tiny')); E.push(mk(base + 6 * DAY + 3600000, 'Tiny'));
+    E.sort((a, b) => (a.time < b.time ? 1 : -1));
+    const ds = await P().run({ text: JSON.stringify(E) }, noop);
+    const ci = (name) => ds.chName.indexOf(name);
+    const kind = (name) => ds.chKind[ci(name)];
+    const shortOf = (name) => { let n = 0, s = 0; for (let i = 0; i < ds.n; i++) if (ds.CH[i] === ci(name)) { n++; if (ds.F[i] & 4) s++; } return [s, n]; };
+    ok(kind('Shorts Central') === 3, 'Shorts Central is a Shorts channel: ' + kind('Shorts Central'));
+    ok(shortOf('Shorts Central')[0] === 20, 'every open of a Shorts channel counts, even the last of each session: ' + shortOf('Shorts Central'));
+    ok(kind('Slow Talks') === 1, 'Slow Talks is long-form: ' + kind('Slow Talks') + ' frac ' + ds.chFrac[ci('Slow Talks')]);
+    ok(shortOf('Slow Talks')[0] === 1, 'only the hard #shorts clue survives on a long-form channel: ' + shortOf('Slow Talks'));
+    ok(kind('Half n Half') === 2, 'Half n Half is a mix: ' + kind('Half n Half') + ' frac ' + ds.chFrac[ci('Half n Half')]);
+    ok(shortOf('Half n Half')[0] === 4, 'a mix keeps its per-video guess (the scroll session minus its last open): ' + shortOf('Half n Half'));
+    ok(kind('Tiny') === 0, 'too few opens -> unclassified');
+    ok(shortOf('Tiny')[0] === 1, 'unclassified channels keep the per-video guess');
+
+    // hand overrides win over the guess, in the length filter only
+    const loc = A.computeLocal(ds, 'UTC'); A.buildIndex(ds);
+    const count = (len) => { const mk2 = A.buildMask(ds, loc, Object.assign(A.defaultFilters(), { len })); let n = 0; for (let i = 0; i < ds.n; i++) n += mk2[i]; return n; };
+    const s0 = count('short'), l0 = count('long');
+    ok(s0 + l0 === ds.n, 'short + long = all before overrides');
+    ds.ovr = new Uint8Array(ds.chName.length);
+    ds.ovr[ci('Slow Talks')] = 1;                       // force Shorts (18 opens)
+    ok(count('short') === s0 - 1 + 18, 'forcing a channel to Shorts: ' + count('short'));
+    ds.ovr[ci('Slow Talks')] = 2; ds.ovr[ci('Shorts Central')] = 2;   // force long
+    ok(count('short') === s0 - 1 - 20, 'forcing channels to long: ' + count('short'));
+    ok(count('short') + count('long') === ds.n, 'short + long = all after overrides');
+    console.log('  Shorts guess OK (scroll sessions, channel kinds, overrides)');
+  }
+
+  // ---------------------------------------------------------------
   // 2. Demo data, both languages, through the real parser
   // ---------------------------------------------------------------
   for (const lang of ['hu', 'en']) {

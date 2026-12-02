@@ -19,7 +19,7 @@ A DIYoutube recap **egyetlen HTML-fájl**, ami a Google Takeoutból kapott megte
 - 🟩 **Naptár-hőtérkép**, leghosszabb sorozat, rekordnap
 - 👑 **Minden év bajnoka**, plusz *új szerelmek* és *régi lángok* (kit fedeztél fel, kit hagytál el)
 - 🔁 **Újranézett videók** és a **reklámok, amik a legtöbbször üldöztek**
-- 🎛️ **Szűrők**: reklámok, YouTube Music (alapból rejtve, most a videókra vagyunk kíváncsiak), hosszú videó vs. Shorts (tipp, lásd lent), napszak, évszak, hétköznap vs. hétvége
+- 🎛️ **Szűrők**: reklámok, YouTube Music (alapból rejtve, most a videókra vagyunk kíváncsiak), hosszú videó vs. Shorts (tipp, lásd lent; bármelyik csatornát kézzel is átállíthatod), napszak, évszak, hétköznap vs. hétvége
 - 🖼️ **Megosztható sztori-kártya** (PNG), „csatornanevek elrejtése” kapcsolóval, arra az esetre, ha a számokkal lehet villogni, az ízléssel viszont nem
 - 🎨 **Válassz színt** (8 előre beállított + egy árnyalatcsúszka), és élvezd a kis animációkat (a `prefers-reduced-motion` beállítást tiszteletben tartjuk)
 - 🌍 **Magyar + angol** felület. A Takeout-fájl lehet *bármilyen* nyelvű, az elemzőt ez nem zavarja
@@ -37,7 +37,7 @@ Nincs kéznél fájl? A kezdőoldalon a **Próbáld ki kamu adatokkal** gombbal 
 ## Őszinte korlátok
 
 - **Nincs nézési idő.** A Takeout azt írja, hogy *megnyitottál* egy videót, azt nem, hogy *mennyi ideig* néztél. Minden „mennyit” itt valójában „hányszor”-t jelent.
-- **A Shortsokat nem jelöli semmi** az exportban. A Shorts-szűrő csak tipp: `#shorts` a címben, `/shorts/` link, vagy a következő videó 90 másodpercen belül jön. Vedd hangulatnak, ne ténynek.
+- **A Shortsokat nem jelöli semmi** az exportban. A Shorts-szűrő rétegekből épülő tipp: `#shorts` a címben vagy `/shorts/` link (biztos jel); a következő megnyitás 60 másodpercen belül, vagy legfeljebb 2 percenként követő megnyitások láncolata (görgettél); végül a csatorna egésze (ha egy csatornának legalább 12 megnyitása van, és legalább a fele Shortsnak tűnik, Shorts-csatorna; ha legfeljebb 15%-a, hosszú videós; ami a kettő között van, azt videónként ítéljük meg). Vedd hangulatnak, ne ténynek. A csatorna infóablakában kézzel is beállíthatod: *Auto / Shorts / Hosszú videók*.
 - **Az előzmények csak addig nyúlnak vissza, amíg a Google-fiókod megőrizte őket.** A szüneteltetett vagy törölt rész egyszerűen hiányzik.
 - Az eltávolított videókat és a közösségi posztokat figyelmen kívül hagyjuk; a YouTube Music és a reklámok alapból rejtve vannak, amíg be nem kapcsolod őket.
 - **Csak kicsit van terepen tesztelve.** Az elemzőt egy kis valódi magyar exportra, meg generált magyar és angol adatokra építettük. A `Megtekintette a következőt: …` jellegű körítést szólisták helyett statisztikailag ismeri fel, így más nyelveknek is működniük *kell*, de egy nagy, valódi fájl még tartogathat meglepetést. Ha valami fura, nyiss egy hibajegyet (és az előzményeidet **ne** csatold hozzá).
@@ -48,7 +48,7 @@ Nincs kéznél fájl? A kezdőoldalon a **Próbáld ki kamu adatokkal** gombbal 
 - Az `index.html` tetején lévő `Content-Security-Policy` `connect-src 'none'` beállítása miatt maga a böngésző blokkolja a `fetch`-et, az XHR-t, a WebSocketet és a többit.
 - A fájlt a böngésző File API-ja olvassa be, és egy memóriában létrehozott blobból indított Web Workerben dolgozza fel (ha worker nem elérhető, a főszálon fut tovább).
 - Minden, ami az oldalon megjelenik, `textContent`-tel készül, soha nem `innerHTML`-lel, így egy fura videócím sem tud semmit beinjektálni.
-- Csak a nyelv- és színválasztásodat jegyezzük meg a `localStorage`-ben. Az adataidat soha.
+- Csak a nyelv-, a színválasztásodat és az esetleges kézi Shorts/hosszú beállításokat (csak a csatorna azonosítóját) jegyezzük meg a `localStorage`-ben. Az előzményeidet soha.
 - Nem hiszed el? Nyisd meg a DevToolst → Network, dobj be egy fájlt, és nézd, ahogy semmi sem történik. Vagy olvasd el a fájlt: egy oldalnyi sima JavaScript.
 
 A mellékelt `.gitignore` kint tartja a saját `watch-history*.json` fájljaidat a gitből, ha forkolod a repót és kísérletezel vele. Kérlek, így is hagyd.
